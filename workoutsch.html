@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Workout Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0d0d0d;
+  color: #eee;
+  margin: 0;
+  padding: 0;
+}
+.schedule-container {
+  max-width: 1000px;
+  margin: 50px auto;
+  background: #1a1a1a;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.7);
+  padding: 30px;
+}
+h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: #fff;
+  text-shadow: 0 0 12px #fff;
+}
+.search-box { display:flex; justify-content:center; margin-bottom:20px; }
+.search-box input {
+  width: 80%; padding:10px 15px; border-radius:10px; border:none;
+  outline:none; font-size:1rem; background:#111; color:#eee; box-shadow:0 0 8px #fff;
+}
+.tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-bottom:30px; }
+.tab-btn {
+  padding:10px 20px; border:none; border-radius:25px;
+  background:#222; color:#aaa; font-weight:500; cursor:pointer; transition:.3s;
+}
+.tab-btn:hover { background:#333; color:#fff; box-shadow:0 0 8px #fff; }
+.tab-btn.active { background:#fff; color:#000; box-shadow:0 0 12px #fff; }
+.workout { display:none; animation: fadeIn .5s ease-in-out; }
+.workout.active { display:block; }
+.workout h3 { color:#00ff99; margin-bottom:15px; }
+ul { margin:0; padding-left:0; list-style:none; }
+ul li {
+  margin-bottom:12px; color:#ddd; font-size:1rem;
+  display:flex; align-items:center; gap:10px;
+}
+ul li i { margin-right:8px; color:#fff; min-width:20px; text-align:center; }
+.details { margin-left:10px; font-size:0.9rem; color:#aaa; }
+.exercise-check:checked + i + .details,
+.exercise-check:checked + i {
+  text-decoration: line-through;
+  color: #888;
+  transition: 0.3s;
+}
+.notes { margin-top:20px; background:#111; border-radius:10px; padding:15px; }
+.notes h4 { margin-bottom:10px; color:#fff; text-shadow:0 0 8px #fff; }
+.notes textarea {
+  width:100%; height:80px; border-radius:8px; border:none; outline:none;
+  padding:10px; background:#222; color:#eee; resize:none;
+}
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+</style>
+</head>
+<body>
+<div class="schedule-container">
+  <h2>💪 Weekly Gym Workout</h2>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search an exercise...">
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-target="chest">Chest</button>
+    <button class="tab-btn" data-target="back">Back</button>
+    <button class="tab-btn" data-target="legs">Legs</button>
+    <button class="tab-btn" data-target="shoulders">Shoulders</button>
+    <button class="tab-btn" data-target="arms">Arms</button>
+    <button class="tab-btn" data-target="fullbody">Full Body</button>
+    <button class="tab-btn" data-target="rest">Rest</button>
+  </div>
+
+  <!-- Chest -->
+  <div id="chest" class="workout active">
+    <h3>Monday – Chest</h3>
+    <ul>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Flat Bench Press <span class="details">4×10 | 60kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Incline Dumbbell Press <span class="details">4×12 | 25kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Chest Fly <span class="details">3×15 | 15kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Push-ups <span class="details">3×20 | Bodyweight</span></li>
+    </ul>
+    <div class="notes"><h4>📝 Notes</h4><textarea placeholder="Write your workout notes here..."></textarea></div>
+  </div>
+
+  <!-- Back -->
+  <div id="back" class="workout">
+    <h3>Tuesday – Back</h3>
+    <ul>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Deadlift <span class="details">4×8 | 80kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Pull-ups <span class="details">4×10 | Bodyweight</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Barbell Row <span class="details">3×12 | 40kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Lat Pulldown <span class="details">3×12 | 35kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Seated Cable Row <span class="details">3×12 | 30kg</span></li>
+    </ul>
+    <div class="notes"><h4>📝 Notes</h4><textarea placeholder="Write your workout notes here..."></textarea></div>
+  </div>
+
+  <!-- Legs -->
+  <div id="legs" class="workout">
+    <h3>Wednesday – Legs</h3>
+    <ul>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Squats <span class="details">4×10 | 70kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Leg Press <span class="details">4×12 | 100kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Lunges <span class="details">3×12 | 20kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Leg Curls <span class="details">3×15 | 25kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Calf Raises <span class="details">4×20 | Bodyweight</span></li>
+    </ul>
+    <div class="notes"><h4>📝 Notes</h4><textarea placeholder="Write your workout notes here..."></textarea></div>
+  </div>
+
+  <!-- Shoulders -->
+  <div id="shoulders" class="workout">
+    <h3>Thursday – Shoulders</h3>
+    <ul>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Overhead Press <span class="details">4×10 | 30kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Lateral Raises <span class="details">3×15 | 10kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Front Raises <span class="details">3×15 | 10kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Reverse Fly <span class="details">3×12 | 8kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Arnold Press <span class="details">3×12 | 20kg</span></li>
+    </ul>
+    <div class="notes"><h4>📝 Notes</h4><textarea placeholder="Write your workout notes here..."></textarea></div>
+  </div>
+
+  <!-- Arms -->
+  <div id="arms" class="workout">
+    <h3>Friday – Arms</h3>
+    <ul>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Bicep Curls <span class="details">3×12 | 15kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Tricep Dips <span class="details">3×15 | Bodyweight</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Hammer Curls <span class="details">3×12 | 15kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Skull Crushers <span class="details">3×12 | 20kg</span></li>
+    </ul>
+    <div class="notes"><h4>📝 Notes</h4><textarea placeholder="Write your workout notes here..."></textarea></div>
+  </div>
+
+  <!-- Full Body -->
+  <div id="fullbody" class="workout">
+    <h3>Saturday – Full Body</h3>
+    <ul>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Clean & Press <span class="details">3×10 | 40kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Burpees <span class="details">3×15 | Bodyweight</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Kettlebell Swings <span class="details">3×12 | 20kg</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Mountain Climbers <span class="details">3×20 | Bodyweight</span></li>
+      <li><input type="checkbox" class="exercise-check"><i class="fas fa-dumbbell"></i>Thrusters <span class="details">3×12 | 25kg</span></li>
+    </ul>
+    <div class="notes"><h4>📝 Notes</h4><textarea placeholder="Write your workout notes here..."></textarea></div>
+  </div>
+
+  <!-- Rest -->
+  <div id="rest" class="workout">
+    <h3>Sunday – Rest</h3>
+    <ul>
+      <li>Take a full rest day! 🛌</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+// Tab switching
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    document.querySelectorAll(".workout").forEach(w => w.classList.remove("active"));
+    const target = document.getElementById(btn.dataset.target);
+    if(target) target.classList.add("active");
+  });
+});
+
+// Search inside active workout
+document.getElementById('search').addEventListener('keyup', function() {
+  let filter = this.value.toLowerCase();
+  document.querySelectorAll('.workout.active ul li').forEach(item => {
+    let text = item.innerText.toLowerCase();
+    item.style.display = text.includes(filter) ? "" : "none";
+  });
+});
+</script>
+</body>
+</html>

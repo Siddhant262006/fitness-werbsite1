@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FITTECH</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://unpkg.com/scrollreveal"></script>
+</head>
+
+<body>
+  <section class="banner">
+    <header>
+      <a href="#" class="logo">FITTECH</a>
+      <div class="togglemenu" onclick="togglemenu();"></div>
+      <ul class="navigation">
+        <li><a href="#">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="aboutus.html">About us</a></li>
+        <li><a href="contusmenu.html">Contact</a></li>
+      </ul>
+    </header>
+
+    <div class="content">
+      <div class="contentbx">
+        <h2>No Pain No Gain</h2>
+        <h3>PERFECT AND FIT BODY</h3>
+        <p>Transform your body and mind with expert training, 
+          modern equipment, and personalized fitness plans. Join the
+          FITTECH family and start your journey today</p>
+        <a href="tools.html">Try Now</a>
+      </div>
+    </div>
+
+    <ul class="sci">
+      <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
+      <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+      <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
+    </ul>
+  </section>
+
+  <!-- External script -->
+  <script src="script.js"></script>
+
+  <!-- Inline script -->
+  <script type="text/javascript">
+    function togglemenu() {
+      const togglemenu = document.querySelector('.togglemenu');
+      const navigation = document.querySelector('.navigation');
+      togglemenu.classList.toggle('active');
+      navigation.classList.toggle('active');
+    }
+  </script>
+</body>
+
+</html>

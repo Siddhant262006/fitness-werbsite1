@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Video Tutorials</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ffffff;
+    }
+
+    #searchInput {
+      padding: 12px;
+      width: 320px;
+      border: 2px solid #ffffff;
+      border-radius: 5px;
+      margin-top: 15px;
+      font-size: 16px;
+      background: #222;
+      color: #fff;
+    }
+
+    .filter-buttons {
+      margin-top: 15px;
+    }
+
+    .filter-buttons button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      background: #ffffff;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+      color: #000;
+    }
+
+    .filter-buttons button:hover {
+      background: #cccccc;
+    }
+
+    #videoGallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .video {
+      background: #1e1e1e;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(255,255,255,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .video:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(255,255,255,0.3);
+    }
+
+    iframe {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+    }
+
+    .title {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    #noResults {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ff6666;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔥 Fitness Video Tutorials 🔥</h1>
+  <input type="text" id="searchInput" placeholder="Search: legs, shoulders, chest, yoga..." onkeyup="filterVideos()">
+
+  <div class="filter-buttons">
+    <button onclick="filterByCategory('')">All</button>
+    <button onclick="filterByCategory('legs')">Legs</button>
+    <button onclick="filterByCategory('back')">Back</button>
+    <button onclick="filterByCategory('shoulders')">Shoulders</button>
+    <button onclick="filterByCategory('chest')">Chest</button>
+    <button onclick="filterByCategory('yoga')">Yoga</button>
+  </div>
+
+  <div id="videoGallery">
+    <!-- Leg Workouts -->
+    <div class="video" data-category="legs leg lowerbody">
+      <iframe src="https://www.youtube.com/embed/QKInsLdqitQ" allowfullscreen></iframe>
+      <iframe src="" allowfullscreen></iframe>
+      <div class="title">Leg Workout Routine</div>
+    </div>
+
+    <div class="video" data-category="legs squats lowerbody">
+      <iframe src="https://www.youtube.com/embed/ZnNZh4z6V5Q" allowfullscreen></iframe>
+      <div class="title">Leg Day Killer Moves</div>
+    </div>
+
+    <!-- Back Workouts -->
+    <div class="video" data-category="back pull upperbody">
+      <iframe src="https://www.youtube.com/embed/UoC_O3HzsH0" allowfullscreen></iframe>
+      <div class="title">Back Strength Training</div>
+    </div>
+
+    <div class="video" data-category="back lats upperbody">
+      <iframe src="https://www.youtube.com/embed/Zj5nS3KQ9zQ" allowfullscreen></iframe>
+      <div class="title">Upper Back Workout</div>
+    </div>
+
+    <!-- Shoulder Workouts -->
+    <div class="video" data-category="shoulders delts upperbody">
+      <iframe src="https://www.youtube.com/embed/qEwKCR5JCog" allowfullscreen></iframe>
+      <div class="title">Shoulder Workout Routine</div>
+    </div>
+
+    <div class="video" data-category="shoulders dumbbell delts">
+      <iframe src="https://www.youtube.com/embed/d7q_dVuU7xU" allowfullscreen></iframe>
+      <div class="title">Dumbbell Shoulder Exercises</div>
+    </div>
+
+    <!-- Chest Workouts -->
+    <div class="video" data-category="chest push upperbody pecs">
+      <iframe src="https://www.youtube.com/embed/bEv6CCg2BC8" allowfullscreen></iframe>
+      <div class="title">Chest Workout for Strength</div>
+    </div>
+
+    <div class="video" data-category="chest push benchpress">
+      <iframe src="https://www.youtube.com/embed/mhXyZCgtkgY" allowfullscreen></iframe>
+      <div class="title">Dumbbell Chest Workout</div>
+    </div>
+
+    <!-- Yoga Workouts -->
+    <div class="video" data-category="yoga flexibility stretching relax">
+      <iframe src="https://www.youtube.com/embed/v7AYKMP6rOE" allowfullscreen></iframe>
+      <div class="title">Morning Yoga Routine</div>
+    </div>
+
+    <div class="video" data-category="yoga balance core stretching">
+      <iframe src="https://www.youtube.com/embed/w0tGt6Ydbjg" allowfullscreen></iframe>
+      <div class="title">Yoga for Beginners</div>
+    </div>
+  </div>
+
+  <div id="noResults">⚠️ No videos found. Try another keyword!</div>
+
+  <script>
+    function filterVideos() {
+      let input = document.getElementById("searchInput").value.toLowerCase();
+      let videos = document.querySelectorAll("#videoGallery .video");
+      let noResults = document.getElementById("noResults");
+      let visibleCount = 0;
+
+      videos.forEach(video => {
+        let category = video.getAttribute("data-category").toLowerCase();
+        if (category.includes(input) || input === "") {
+          video.style.display = "block";
+          visibleCount++;
+        } else {
+          video.style.display = "none";
+        }
+      });
+
+      noResults.style.display = visibleCount === 0 ? "block" : "none";
+    }
+
+    function filterByCategory(category) {
+      document.getElementById("searchInput").value = category;
+      filterVideos();
+    }
+  </script>
+</body>
+</html>
